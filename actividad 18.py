@@ -27,6 +27,7 @@ class GalletaChispas(Galleta):
         self.cantidad_chispas = cantidad_chispas
     def mostrar_info(self):
         return f"{super().mostrar_info()} | Chispas: {self.cantidad_chispas}"
+
 class Relleno:
     def __init__(self,sabor_relleno):
         if not sabor_relleno.strip():
@@ -35,6 +36,50 @@ class Relleno:
             self.sabor_relleno = sabor_relleno
     def descripcion_relleno(self):
         return f"Relleno: {self.sabor_relleno}"
+
+class GalletaRellena(Galleta, Relleno):
+    def __init__(self, nombre, precio, peso, sabor_relleno):
+        Galleta.__init__(self, nombre, precio, peso)
+        Relleno.__init__(self, sabor_relleno)
+
+    def mostrar_info(self):
+        return f"{super().mostrar_info()} | {self.describir_relleno()}"
+inventario = []
+def verificar_nombre(nombre):
+    for i in inventario:
+        if i.nombre.lower() == nombre.lower():
+            return False
+    return True
+
+def leer_float(mensaje):
+    while True:
+        try:
+            return float(input(mensaje))
+        except ValueError:
+            print("Error: ingrese un número válido.")
+def leer_int(mensaje):
+    while True:
+        try:
+            return int(input(mensaje))
+        except ValueError:
+            print("Error: ingrese un número entero válido.")
+
+
+def menu():
+    while True:
+        print("\n--- Menú de Galletas ---")
+        print("1. Registrar galleta básica")
+        print("2. Registrar galleta con chispas")
+        print("3. Registrar galleta rellena")
+        print("4. Listar galletas")
+        print("5. Buscar por nombre")
+        print("6. Eliminar por nombre")
+        print("7. Salir")
+        opcion = input("Seleccione una opción: ")
+
+
+
+
 
 
 
