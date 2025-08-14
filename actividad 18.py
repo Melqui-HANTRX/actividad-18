@@ -27,6 +27,17 @@ class GalletaChispas(Galleta):
         self.cantidad_chispas = cantidad_chispas
     def mostrar_info(self):
         return f"{super().mostrar_info()} | Chispas: {self.cantidad_chispas}"
+class Relleno:
+    def __init__(self,sabor_relleno):
+        if not sabor_relleno.strip():
+            print("ERROR: El sabor del relleno no puede estar vacio.")
+            self.valido = False
+            self.sabor_relleno = sabor_relleno
+    def descripcion_relleno(self):
+        return f"Relleno: {self.sabor_relleno}"
+
+
+
 
 
 
